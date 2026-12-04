@@ -6,10 +6,22 @@ on:
         description: Enter name
         required: true
         type: string
+
+    secrets:
+      my_secret:
+        description: The secret to use
+        required: true
+
 jobs:
   greetings:
     runs-on: ubuntu-latest
 
     steps:
-      - name: test-greet
-        run: echo "Hi ${{ inputs.name }} welcome to greetings"
+      - name: Greet
+        run: echo "Hi ${{ inputs.name }}"
+
+      - name: Use secret safely
+        env:
+          MY_SECRET: ${{ secrets.my_secret }}
+        run: |
+          echo "Secret is available"
