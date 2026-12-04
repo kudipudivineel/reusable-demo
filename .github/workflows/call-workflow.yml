@@ -4,4 +4,6 @@ on:
 jobs:
   call-test: 
      uses: ./.github/workflows/reusable.yml
+     with:
+       name: "vineel"
     
