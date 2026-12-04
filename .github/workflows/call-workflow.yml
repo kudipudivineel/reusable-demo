@@ -1,9 +1,16 @@
-name: call-workflow
-on: 
-  push: 
+name: call reusable workflow
+
+on:
+  push:
+
 jobs:
-  call-test: 
-     uses: ./.github/workflows/reusable.yml
-     with:
-       name: "vineel"
+  call-greetings:
+    uses: ./.github/workflows/reusable.yml
+
+    with:
+      name: "vineel"
+
+    secrets:
+      my_secret: ${{ secrets.MY_SECRET }}
+
     
